@@ -1,0 +1,10 @@
+{
+  "name": "tickthen",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A leave-running price stop on Reactive Network.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "forge test && node --test tests/rule.test.js"
+  }
+}

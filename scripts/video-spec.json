@@ -1,0 +1,50 @@
+{
+  "accent": "#A33B20",
+  "display": "Gabarito",
+  "text": "Atkinson Hyperlegible",
+  "mono": "IBM Plex Mono",
+  "foot": "tickthen  \u00b7  Reactive Network Omni  \u00b7  Set It and Forget It",
+  "slides": [
+    {
+      "title": "tickthen",
+      "body": "Arm a price stop once. A reactive contract watches a tick feed and, when the price crosses the threshold, asks another chain to record that it fired. You do not keep a bot running.",
+      "seconds": 7
+    },
+    {
+      "title": "Three contracts",
+      "body": "TickFeed, on the origin chain, emits a Tick when someone posts a price. TickThen, on Reactive Network, is already subscribed. StopDesk, on the destination chain, records the fire.",
+      "seconds": 7
+    },
+    {
+      "title": "The crossing rule",
+      "body": "A below-stop fires at or under the threshold. An above-stop fires at or over it. The reactive contract fires once and then ignores later ticks. The demo page uses the same rule; it is a simulator, not the on-chain path.",
+      "seconds": 8
+    },
+    {
+      "title": "Foundry tests",
+      "body": "Thirteen tests cover a below-stop that fires once, an exact-threshold fire, a non-system sender being rejected, and the destination desk recording the callback.",
+      "cmd": "forge test --summary",
+      "output": "Suite result: ok. 13 passed; 0 failed; 0 skipped\nTickThenTest   13 passed   0 failed   0 skipped",
+      "seconds": 7
+    },
+    {
+      "title": "The same rule in JavaScript",
+      "body": "The page and a small Node suite share the crossing rule with the contract, including 8-decimal integer prices.",
+      "cmd": "node --test tests/rule.test.js",
+      "output": "5 passed, 0 failed",
+      "seconds": 6
+    },
+    {
+      "title": "The demo page",
+      "body": "Paste a list of USD prices, set a threshold, and run the stop. On the bundled sample the stop fires at tick 5, at $1680.",
+      "image": "/workspace/hackathons/tickthen/docs/assets/demo.png",
+      "seconds": 8,
+      "max_h": 620
+    },
+    {
+      "title": "On-chain next step",
+      "body": "The public testnet address is 0xB6631fB91Ab55373ccf731727D85513f78ef1786. It has no Lasna or Sepolia ETH yet. After a free faucet drop, scripts/deploy.md deploys TickThen on Lasna and StopDesk on Base Sepolia. This video does not show those transactions.",
+      "seconds": 8
+    }
+  ]
+}
