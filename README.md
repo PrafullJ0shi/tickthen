@@ -38,9 +38,12 @@ Version 0.1.0. What is true today ([full results](docs/RESULTS.md)):
 - `node --test tests/rule.test.js` reports 5 passed, 0 failed. The sample
   series (1800 down to 1640, stop at 1680, fire at or below) fires at tick 5
   and not again.
-- The contracts have not yet been broadcast to Lasna or Base Sepolia. A
-  testnet-only key exists; it had no testnet funds when this was written.
-  Deploy steps are in [scripts/deploy.md](scripts/deploy.md).
+- The contracts were broadcast on 1 December 2026, 1:18–1:20 PM IST
+  (Asia/Calcutta) to Lasna and Ethereum Sepolia. A below-stop at $1680.00
+  fired once when the feed posted $1650.00. The origin `Tick`, the Lasna
+  `react`, and the destination callback transaction hashes are in
+  [docs/data/deployment.json](docs/data/deployment.json) and
+  [docs/RESULTS.md](docs/RESULTS.md).
 
 This project does not trade and does not move funds. It records that a
 threshold was crossed. The demo feed lets anyone post a tick; it is not an

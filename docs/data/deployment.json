@@ -1,0 +1,46 @@
+{
+  "network": "Ethereum Sepolia origin and destination, Reactive Lasna in the middle",
+  "note": "Base Sepolia was the first plan. Ethereum Sepolia was used instead because that is where the testnet ETH arrived. Both are official Reactive origins and destinations.",
+  "wallet": "0xB6631fB91Ab55373ccf731727D85513f78ef1786",
+  "as_of": "2026-12-01T07:50:12Z",
+  "contracts": {
+    "TickFeed": {
+      "chain": "eip155:11155111",
+      "address": "0x580ff5D04cbFFC42f1C0476bADb5FeAbfcaBd89d",
+      "deployTx": "0xc0b585e02bf0c097d6c915c2e0366c3aee91c9b467a300feb733e94db4f555d4"
+    },
+    "TickThen": {
+      "chain": "eip155:5318007",
+      "address": "0x883ef5cCcF5AC5ffdC12943f34C33c5046b5C620",
+      "deployTx": "0xb4c7e0416b7622cd59dedebd8e9c29bcc33a25140d4d47ac1e33c444e2180d30",
+      "originChainId": 11155111,
+      "destChainId": 11155111,
+      "threshold": "168000000000",
+      "fireWhenAbove": false
+    },
+    "StopDesk": {
+      "chain": "eip155:11155111",
+      "address": "0xFDf07b847a8d2d774C9F08daD45f2B442A6438a3",
+      "deployTx": "0x2a215470cbb5f24854e3fef2c2b787a7ed631ee01a744a68b1aee49b988e0e66",
+      "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+    }
+  },
+  "transactions": {
+    "faucet": "0xae1c932899a2eeb800420aa7c965a1c5375bf61353d37b62a09cb433341ab878",
+    "setRecipient": "0x744598c953c92825e9244d66982275106648629e284a7d1aaf776c749087c9ca",
+    "tickAbove": "0x9b3f2d319ef757de67bde28199eeec34f648438186f249bb3ea79c3674d3086e",
+    "tickCross": "0x6e5c266e406567bf20606eaf2a2d13fe715f60d07c05808db5a0c6dc8f93abf1",
+    "react": "0x26a1499debb225405941e9958eab896f6954e3304939a36bbae31e23687b6de9",
+    "callback": "0x9e2dc360c46c885a24c5616d8b3b1d723e371dcb85219c89fd38786c663775e5"
+  },
+  "result": {
+    "fired": true,
+    "fireCount": 1,
+    "lastPrice": "165000000000",
+    "lastFiredAtUtc": "2026-12-01T07:50:12Z"
+  },
+  "explorers": {
+    "sepolia": "https://sepolia.etherscan.io",
+    "lasna": "https://lasna.reactscan.net"
+  }
+}
