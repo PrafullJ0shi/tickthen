@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tickthen — a leave-running price stop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>tickthen</h1>
+    <p class="muted">Arm a price stop once. When a tick crosses it, a reactive contract asks another chain to record the fire. You do not keep a bot running.</p>
+
+    <div class="row">
+      <label>Threshold (USD)
+        <input id="threshold" type="text" value="1680" inputmode="decimal" autocomplete="off">
+      </label>
+      <label>Fire when the price is
+        <select id="dir">
+          <option value="below" selected>at or below the threshold</option>
+          <option value="above">at or above the threshold</option>
+        </select>
+      </label>
+    </div>
+
+    <label style="margin-top:16px">Ticks, one USD price per line
+      <textarea id="ticks" spellcheck="false">1800
+1750
+1720
+1690
+1680
+1650
+1640</textarea>
+    </label>
+    <div class="row">
+      <button id="run" type="button">Run the stop</button>
+      <button id="reset" class="quiet" type="button">Reset sample</button>
+    </div>
+    <p class="error" id="error"></p>
+
+    <p id="verdict"></p>
+    <p class="muted" id="note">This page is a simulator of the same rule the contract uses. It is not the on-chain path.</p>
+
+    <h2>The three contracts</h2>
+    <ol class="steps">
+      <li><div class="k">1. TickFeed, on the origin chain</div>Someone posts a price. The feed emits a <code>Tick</code> event. In the demo you type the prices; on a testnet you call <code>post</code>.</li>
+      <li><div class="k">2. TickThen, on Reactive Network</div>The reactive contract is already subscribed. When a tick crosses the threshold you armed at deploy, it requests a callback. The stop fires once.</li>
+      <li><div class="k">3. StopDesk, on the destination chain</div>The callback proxy calls <code>fired</code>. The desk records the price, the threshold and the time.</li>
+    </ol>
+
+    <h2>Ticks</h2>
+    <table>
+      <thead><tr><th class="num">#</th><th class="num">Price (USD)</th><th>Result</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <footer>
+      <a href="https://github.com/PrafullJ0shi/tickthen">Source</a>
+      · <a href="METHOD.md">Method</a>
+      · <a href="RESULTS.md">Results</a>
+      · MIT licence
+    </footer>
+  </main>
+  <script src="rule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

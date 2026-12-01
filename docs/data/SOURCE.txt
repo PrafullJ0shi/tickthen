@@ -1,0 +1,2 @@
+sample-ticks.csv is a short made-up series used by the demo and the JS tests.
+It is not market data.

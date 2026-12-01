@@ -1,0 +1,30 @@
+:root { --paper:#FAF9F6; --ink:#1B1D22; --muted:#5B606B; --rule:#DAD7CF; --accent:#A33B20; }
+@media (prefers-color-scheme: dark) { :root { --paper:#14161A; --ink:#ECEAE5; --muted:#A2A6AF; --rule:#2C2F36; --accent:#E08A6A; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width:760px; margin:0 auto; padding:40px 16px 24px; }
+h1, h2 { font-family:"Gabarito", system-ui, sans-serif; font-weight:700; }
+h1 { font-size:44px; margin:0 0 8px; }
+h2 { font-size:22px; margin:40px 0 12px; border-top:1px solid var(--rule); padding-top:24px; }
+.muted { color:var(--muted); }
+label { display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:14px; }
+input, select, textarea { font:inherit; color:var(--ink); background:transparent; border:1px solid var(--rule); border-radius:4px; padding:6px 8px; }
+textarea { min-height:140px; width:100%; font-variant-numeric:tabular-nums; }
+button { font:inherit; cursor:pointer; border-radius:4px; border:0; background:var(--ink); color:var(--paper); padding:7px 14px; font-weight:700; }
+button.quiet { background:transparent; color:var(--ink); border:1px solid var(--rule); font-weight:400; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:end; margin-top:12px; }
+.error { color:var(--ink); font-weight:700; min-height:1em; margin:8px 0 0; }
+#verdict { font-family:"Gabarito", system-ui, sans-serif; font-size:28px; margin:24px 0 8px; min-height:1.2em; }
+#verdict.fired { color:var(--accent); }
+.steps { list-style:none; padding:0; margin:16px 0 0; }
+.steps li { border:1px solid var(--rule); border-radius:4px; padding:10px 12px; margin:0 0 8px; }
+.steps .k { color:var(--muted); font-size:14px; }
+table { width:100%; border-collapse:collapse; margin-top:16px; font-variant-numeric:tabular-nums; }
+th { text-align:left; color:var(--muted); font-weight:400; font-size:14px; border-bottom:1px solid var(--rule); padding:6px 4px; }
+td { border-bottom:1px solid var(--rule); padding:6px 4px; }
+.num { text-align:right; }
+td.hit { color:var(--accent); font-weight:700; }
+footer { margin-top:40px; font-size:14px; color:var(--muted); border-top:1px solid var(--rule); padding-top:16px; }
+a { color:inherit; }
+@media (max-width:600px) { h1 { font-size:36px; } }
